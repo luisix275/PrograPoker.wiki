@@ -17,9 +17,9 @@ class Carta {
 
 		int deck[4][13]; // represents deck of cards
 		int mano[5][2]; //represents hand
-		int dealersHand[5][2];
+		int mano2[5][2];
 		int temp[5][2];
-		const char *palo[4] = { "corazon","espada","trebol","pino" };//inicializa vector de palos
+		const char *palo[4] = { "corazones","espadas","treboles","pinos" };//inicializa vector de palos
 		char *simbolo[13] = { "A","2","3","4","5","6","7","8","9","10","J","Q","K" };//inicializa vector simbolos
 
 		//int handValue;
@@ -45,11 +45,19 @@ class Carta {
 		void revolver();
 		void repartir();
 		void resetdeck();
-
+		void verMano();
+		void verMano2();
+		void reparte1();
+		void reparte2();
 
 
 
 }; // end class DeckOfCards
+
+
+
+
+
 
 //carta.cpp
 
@@ -117,6 +125,86 @@ void Carta::repartir() {
 		}
 	}
 }
+void Carta::reparte1()
+{
+	cout << "\njug1, sus 5 cartas..." << endl;
+
+	for (int card = 1; card <= 5; card++)
+	{
+		for (int r = 0; r < 4; ++r)
+		{
+			for (int c = 0; c < 13; ++c)
+			{
+				if (deck[r][c] == ndeck)//entra cuando la matriz es 1,1 6,2  12,3
+				{
+					mano[card - 1][0] = c;
+					mano[card - 1][1] = r;
+					ndeck++;
+				}
+			}
+		}
+	}
+}
+
+void Carta::verMano()
+{
+
+	//static const char *suit[4] = { "Hearts", "Diamonds", "Clubs", "Spades" };
+	//static const char *face[13] = { "Ace", "Deuce", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Jack", "Queen", "King" };
+
+	cout << endl;
+	cout << "***j1***" << endl;
+	for (int card = 1; card <= 5; card++)
+	{
+		cout << card << " " << setw(5) << right << simbolo[mano[card - 1][0]] << " of " << setw(8) << left << palo[mano[card - 1][1]] << endl;
+	}
+
+	//cout << "\n-You have ";
+	//printHandType();
+
+}
+
+void Carta::verMano2()
+{
+
+	//static const char *suit[4] = { "Hearts", "Diamonds", "Clubs", "Spades" };
+	//static const char *face[13] = { "Ace", "Deuce", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Jack", "Queen", "King" };
+
+	cout << "\n";
+	cout << "***j2***" << endl;
+	for (int card = 1; card <= 5; card++)
+	{
+		cout << card<< setw(5) << right << simbolo[mano2[card - 1][0]] << " de " << setw(8) << left << palo[mano2[card - 1][1]] << endl;
+	}
+
+	//cout << "\n-Dealer has ";
+	//printDealersHandType();
+	cout << endl;
+
+}
+
+void Carta:: reparte2()
+{
+	cout << "\njug 2, sus 5 cartas..." << endl;
+
+	for (int card = 1; card <= 5; card++)
+	{
+		for (int r = 0; r < 4; ++r)
+		{
+			for (int c = 0; c < 13; ++c)
+			{
+				if (deck[r][c] == ndeck)
+				{
+					mano2[card - 1][0] = c;
+					mano2[card - 1][1] = r;
+					ndeck++;
+				}
+			}
+		}
+	}
+
+}
+
 
 
 
